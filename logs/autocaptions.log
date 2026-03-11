@@ -5989,3 +5989,181 @@ AttributeError: 'HTTPAuthorizationCredentials' object has no attribute 'startswi
 2026-03-11 11:36:00 - autocaptions - INFO - Whisper model: base on cpu
 2026-03-11 11:36:00 - autocaptions - INFO - Database tables created successfully
 2026-03-11 11:36:00 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:36:53 - autocaptions - DEBUG - GET /docs
+2026-03-11 11:36:54 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:36:54 - autocaptions - DEBUG - GET /openapi.json
+2026-03-11 11:36:55 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:37:27 - autocaptions - DEBUG - GET /api/v1/transcriptions/3/status
+2026-03-11 11:37:27 - autocaptions - INFO - Status check for transcription: 3, user: 25
+2026-03-11 11:37:27 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:37:31 - autocaptions - DEBUG - GET /api/v1/transcriptions/3/status
+2026-03-11 11:37:31 - autocaptions - INFO - Status check for transcription: 3, user: 25
+2026-03-11 11:37:31 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:39:20 - autocaptions - DEBUG - POST /api/v1/transcriptions/3/export
+2026-03-11 11:39:20 - autocaptions - ERROR - API Exception: NOT_FOUND - Completed transcription with ID 3 not found (status: 404, path: /api/v1/transcriptions/3/export)
+2026-03-11 11:39:20 - autocaptions - DEBUG - Response: 404
+2026-03-11 11:39:21 - autocaptions - DEBUG - POST /api/v1/transcriptions/3/export
+2026-03-11 11:39:21 - autocaptions - ERROR - API Exception: NOT_FOUND - Completed transcription with ID 3 not found (status: 404, path: /api/v1/transcriptions/3/export)
+2026-03-11 11:39:21 - autocaptions - DEBUG - Response: 404
+2026-03-11 11:40:15 - autocaptions - DEBUG - GET /api/v1/videos/3
+2026-03-11 11:40:15 - autocaptions - ERROR - Unexpected error: 1 validation error:
+  {'type': 'missing', 'loc': ('response', 'transcription_id'), 'msg': 'Field required', 'input': <Video(id=3, user_id=25, filename=user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__7b54065a.mp4)>}
+
+  File "C:\autocaptionsmvp\backend\app\api\routes\videos.py", line 96, in get_video
+    GET /api/v1/videos/{video_id} (path: /api/v1/videos/3)
+Traceback (most recent call last):
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\toshiba\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\autocaptionsmvp\backend\app\main.py", line 166, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 691, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 296, in serialize_response
+    raise ResponseValidationError(
+    ...<3 lines>...
+    )
+fastapi.exceptions.ResponseValidationError: 1 validation error:
+  {'type': 'missing', 'loc': ('response', 'transcription_id'), 'msg': 'Field required', 'input': <Video(id=3, user_id=25, filename=user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__7b54065a.mp4)>}
+
+  File "C:\autocaptionsmvp\backend\app\api\routes\videos.py", line 96, in get_video
+    GET /api/v1/videos/{video_id}
+2026-03-11 11:40:19 - autocaptions - DEBUG - GET /api/v1/videos/3
+2026-03-11 11:40:19 - autocaptions - ERROR - Unexpected error: 1 validation error:
+  {'type': 'missing', 'loc': ('response', 'transcription_id'), 'msg': 'Field required', 'input': <Video(id=3, user_id=25, filename=user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__7b54065a.mp4)>}
+
+  File "C:\autocaptionsmvp\backend\app\api\routes\videos.py", line 96, in get_video
+    GET /api/v1/videos/{video_id} (path: /api/v1/videos/3)
+Traceback (most recent call last):
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\toshiba\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\autocaptionsmvp\backend\app\main.py", line 166, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 691, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\autocaptionsmvp\.venv\Lib\site-packages\fastapi\routing.py", line 296, in serialize_response
+    raise ResponseValidationError(
+    ...<3 lines>...
+    )
+fastapi.exceptions.ResponseValidationError: 1 validation error:
+  {'type': 'missing', 'loc': ('response', 'transcription_id'), 'msg': 'Field required', 'input': <Video(id=3, user_id=25, filename=user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__7b54065a.mp4)>}
+
+  File "C:\autocaptionsmvp\backend\app\api\routes\videos.py", line 96, in get_video
+    GET /api/v1/videos/{video_id}
+2026-03-11 11:41:50 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:41:55 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:42:01 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:42:01 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:42:01 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:42:01 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:42:01 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:42:01 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:42:01 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:42:05 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:42:10 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:42:10 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:42:10 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:42:10 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:42:10 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:42:10 - autocaptions - INFO - Database tables initialized

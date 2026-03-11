@@ -101,7 +101,15 @@ def get_video(
 ):
     user_id = get_current_user_id(credentials)
     video = verify_video_access(user_id, video_id, db)
-    return video
+    return {
+        "id": video.id,
+        "filename": video.filename,
+        "original_filename": video.original_filename,
+        "file_size": video.file_size,
+        "duration": video.duration,
+        "transcription_id": video.transcription.id if video.transcription else None,
+        "created_at": video.created_at
+    }
 
 
 # =========================================================
@@ -116,7 +124,18 @@ def list_videos(
 ):
     user_id = get_current_user_id(credentials)
     videos = VideoService.get_user_videos(db, user_id, skip, limit)
-    return videos
+    return [
+        {
+            "id": video.id,
+            "filename": video.filename,
+            "original_filename": video.original_filename,
+            "file_size": video.file_size,
+            "duration": video.duration,
+            "transcription_id": video.transcription.id if video.transcription else None,
+            "created_at": video.created_at
+        }
+        for video in videos
+    ]
 
 
 # =========================================================
