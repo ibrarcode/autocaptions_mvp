@@ -8,6 +8,8 @@ from sqlalchemy.orm import sessionmaker, Session, declarative_base
 from sqlalchemy.pool import StaticPool, NullPool
 from app.core.config import settings
 from app.core.logging import logger
+from typing import Generator
+from sqlalchemy.orm import Session
 
 
 # Base class for all ORM models
@@ -74,7 +76,7 @@ SessionLocal = sessionmaker(
 # ============================================================================
 
 
-def get_db() -> Session:
+def get_db() -> Generator[Session, None, None]:
     """
     Dependency injection function for database session.
     Yields a session and ensures cleanup after use.

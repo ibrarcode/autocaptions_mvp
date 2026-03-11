@@ -15,7 +15,7 @@ import time
 from app.db.database import get_db
 from app.schemas.schemas import (
     TranscriptionStatusResponse, TranscriptionResponse,
-    TranscriptionExportRequest, ErrorResponse
+    TranscriptionExportRequest, ErrorResponse, TranscriptionSegment
 )
 from app.services.db_service import TranscriptionService
 from app.services.export_service import CaptionExporter

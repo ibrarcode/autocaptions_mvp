@@ -4,15 +4,15 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                        Frontend Applications                     │
-│              (React, Vue, Mobile, Web Client, etc.)              │
+│                        Frontend Applications                    │
+│              (React, Vue, Mobile, Web Client, etc.)             │
 └──────────────────────────┬──────────────────────────────────────┘
                            │ REST API (JSON)
                            │ HTTPS/HTTP
                            ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                        FastAPI Backend                          │
-│                                                                   │
+┌────────────────────────────────────────────────────────────────┐
+│                        FastAPI Backend                         │
+│                                                                │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐      │
 │  │ HTTP Routes  │  │ Middleware   │  │ Exception        │      │
 │  │              │  │              │  │ Handlers         │      │
@@ -21,7 +21,7 @@
 │  │ - Captions   │  │ - Logging    │  │ - Validation     │      │
 │  │ - Health     │  │              │  │ - 400/401/500    │      │
 │  └──────────────┘  └──────────────┘  └──────────────────┘      │
-└──────┬──────────────────────────────────────────────────────┬───┘
+└──────┬────────────────────────────────────────────────────────┬┘
        │                                                        │
        ▼                                                        ▼
 ┌──────────────────────────────┐      ┌──────────────────────────────┐
@@ -30,13 +30,13 @@
 │  ┌────────────────────────┐  │      │  ┌──────────────────────┐    │
 │  │   SQLAlchemy ORM       │  │      │  │ WhisperTranscriber   │    │
 │  │                        │  │      │  │                      │    │
-│  │  - Users              │  │      │  │ - Audio extraction    │    │
-│  │  - Videos             │  │      │  │ - Transcription       │    │
-│  │  - Transcriptions     │  │      │  │ - Segment processing  │    │
-│  │                        │  │      │  │ - Confidence scoring  │    │
+│  │  - Users               │  │      │  │ - Audio extraction   │    │
+│  │  - Videos              │  │      │  │ - Transcription      │    │
+│  │  - Transcriptions      │  │      │  │ - Segment processing │    │
+│  │                        │  │      │  │ - Confidence scoring │    │
 │  └────────────────────────┘  │      │  └──────────────────────┘    │
 │                              │      │                              │
-│  PostgreSQL / SQLite        │      │  ┌──────────────────────┐    │
+│  PostgreSQL / SQLite         │      │  ┌──────────────────────┐    │
 └──────────────────────────────┘      │  │ CaptionExporter      │    │
                                       │  │                      │    │
                                       │  │ - SRT export         │    │
@@ -54,14 +54,14 @@
        │
        ▼
 ┌──────────────────────────────────┐
-│   External Systems (Optional)     │
-│                                   │
+│   External Systems (Optional)    │
+│                                  │
 │  ┌──────────────────────────┐    │
 │  │ File System              │    │
 │  │ - uploads/ directory     │    │
 │  │ - logs/ directory        │    │
 │  └──────────────────────────┘    │
-│                                   │
+│                                  │
 │  ┌──────────────────────────┐    │
 │  │ Redis (Optional)         │    │
 │  │ - Task queue (Celery)    │    │
@@ -276,21 +276,21 @@ class Settings(BaseSettings):
 ├─────────────────────────────────────────────────┤
 │                                                 │
 │  1. Register:                                   │
-│     ├─ Email + Password ──► Hash (bcrypt)      │
-│     └─ Store hash in database                  │
+│     ├─ Email + Password ──► Hash (bcrypt)       │
+│     └─ Store hash in database                   │
 │                                                 │
 │  2. Login:                                      │
-│     ├─ Email + Password ──► Verify (bcrypt)    │
-│     ├─ Create access token (60 min)            │
-│     ├─ Create refresh token (7 days)           │
-│     └─ Return to client                        │
+│     ├─ Email + Password ──► Verify (bcrypt)     │
+│     ├─ Create access token (60 min)             │
+│     ├─ Create refresh token (7 days)            │
+│     └─ Return to client                         │
 │                                                 │
 │  3. Protected Request:                          │
-│     ├─ Extract token from Authorization header │
-│     ├─ Verify signature (JWT)                  │
-│     ├─ Check expiration                        │
-│     ├─ Extract user ID from claims             │
-│     └─ Proceed with request                    │
+│     ├─ Extract token from Authorization header  │
+│     ├─ Verify signature (JWT)                   │
+│     ├─ Check expiration                         │
+│     ├─ Extract user ID from claims              │
+│     └─ Proceed with request                     │
 │                                                 │
 └─────────────────────────────────────────────────┘
 
@@ -300,11 +300,11 @@ class Settings(BaseSettings):
 │                                                 │
 │  1. Video Access:                               │
 │     ├─ User requests: GET /api/v1/videos/{id}   │
-│     ├─ Verify video ownership (user_id match)  │
-│     └─ Return or deny                          │
+│     ├─ Verify video ownership (user_id match)   │
+│     └─ Return or deny                           │
 │                                                 │
 │  2. Transcription Access:                       │
-│     ├─ Verify user owns the video              │
+│     ├─ Verify user owns the video               │
 │     └─ Allow transcription operations           │
 │                                                 │
 └─────────────────────────────────────────────────┘
@@ -313,11 +313,11 @@ class Settings(BaseSettings):
 │ Data Protection                                 │
 ├─────────────────────────────────────────────────┤
 │                                                 │
-│  1. Passwords: bcrypt hashing                  │
-│  2. Tokens: HS256 JWT signature                │
-│  3. Files: Filename sanitization               │
-│  4. Database: SQLAlchemy parameterized queries │
-│  5. CORS: Configurable origins                 │
+│  1. Passwords: bcrypt hashing                   │
+│  2. Tokens: HS256 JWT signature                 │
+│  3. Files: Filename sanitization                │
+│  4. Database: SQLAlchemy parameterized queries  │
+│  5. CORS: Configurable origins                  │
 │                                                 │
 └─────────────────────────────────────────────────┘
 ```
@@ -335,19 +335,19 @@ class Settings(BaseSettings):
 ┌────────────────────────────────────┐
 │      Nginx (Reverse Proxy)         │
 │                                    │
-│  ├─ SSL/TLS termination           │
-│  ├─ Load balancing                │
-│  ├─ Static file serving           │
-│  └─ Gzip compression              │
+│  ├─ SSL/TLS termination            │
+│  ├─ Load balancing                 │
+│  ├─ Static file serving            │
+│  └─ Gzip compression               │
 └────────────────┬───────────────────┘
                  │ HTTP
                  ▼
 ┌────────────────────────────────────┐
 │  Gunicorn (WSGI App Server)        │
 │                                    │
-│  ├─ Worker 1 (UvicornWorker)      │
-│  ├─ Worker 2 (UvicornWorker)      │
-│  └─ Worker N (UvicornWorker)      │
+│  ├─ Worker 1 (UvicornWorker)       │
+│  ├─ Worker 2 (UvicornWorker)       │
+│  └─ Worker N (UvicornWorker)       │
 └────────────────┬───────────────────┘
                  │
     ┌────────────┼────────────┐

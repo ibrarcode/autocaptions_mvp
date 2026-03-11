@@ -1,6 +1,3 @@
-@REM AutoCaptions API Testing Examples (Windows PowerShell)
-@REM Copy-paste these commands to test the API
-
 # Note: Use PowerShell, not CMD for better JSON support
 # You can install jq for Windows from: https://stedolan.github.io/jq/download/
 

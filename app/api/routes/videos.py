@@ -31,12 +31,7 @@ def verify_video_access(user_id: int, video_id: int, db: Session):
 # =========================================================
 # Upload Video
 # =========================================================
-@router.post(
-    "/upload",
-    response_model=VideoUploadResponse,
-    status_code=status.HTTP_201_CREATED,
-    responses={400: {"model": ErrorResponse}, 401: {"model": ErrorResponse}},
-)
+@router.post("/upload")
 async def upload_video(
     file: UploadFile = File(...),
     user_id: int = Depends(get_current_user_id),
@@ -47,7 +42,6 @@ async def upload_video(
     Headers: Authorization: Bearer <token>
     """
     ensure_upload_directory_exists()
-    user_id = get_current_user_id(credentials)
 
     try:
         content = await file.read()

@@ -3,7 +3,8 @@ Authentication and user management endpoints.
 Handles user registration, login, profile management, and password changes.
 """
 
-from fastapi import APIRouter, Depends, Header, status
+from fastapi import APIRouter, Depends, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.schemas.schemas import (
@@ -18,53 +19,35 @@ from app.core.logging import logger
 
 router = APIRouter(prefix="/api/v1/auth", tags=["Authentication"])
 
-# =========================================================
-# Helper: Extract user_id from Authorization header
-# =========================================================
+security = HTTPBearer()
 
-def get_current_user_id(authorization: str = Header(None)) -> int:
-    """
-    Extract user ID from Authorization header.
-    Expected format: Bearer <token>
-    """
-    if not authorization:
-        raise AuthenticationException("No authorization token provided")
 
-    if not authorization.startswith("Bearer "):
-        raise AuthenticationException("Invalid authorization format")
+def get_current_user_id(
+    credentials: HTTPAuthorizationCredentials = Depends(security)
+) -> int:
 
-    token = authorization[len("Bearer "):]
+    token = credentials.credentials
 
-    try:
-        payload = verify_token(token)
-        user_id = payload.get("user_id") or payload.get("sub")
+    payload = verify_token(token)
 
-        if not user_id:
-            raise AuthenticationException("Invalid token payload")
+    user_id = payload.get("user_id") or payload.get("sub")
 
-        return int(user_id)
-    except Exception as e:
-        logger.error(f"Token verification failed: {e}")
-        raise AuthenticationException("Invalid or expired token")
+    if not user_id:
+        raise AuthenticationException("Invalid token")
 
-# =========================================================
-# Register
-# =========================================================
+    return int(user_id)
+
 
 @router.post(
     "/register",
     response_model=UserResponse,
     status_code=status.HTTP_201_CREATED,
-    responses={
-        409: {"model": ErrorResponse},
-        422: {"model": ErrorResponse}
-    }
+    responses={409: {"model": ErrorResponse}, 422: {"model": ErrorResponse}}
 )
 def register(
     request: UserRegisterRequest,
     db: Session = Depends(get_db)
 ):
-    """Register a new user."""
     user = UserService.create_user(
         db=db,
         username=request.username,
@@ -76,9 +59,6 @@ def register(
     logger.info(f"New user registered: {user.username}")
     return user
 
-# =========================================================
-# Login
-# =========================================================
 
 @router.post(
     "/login",
@@ -89,23 +69,16 @@ def login(
     request: UserLoginRequest,
     db: Session = Depends(get_db)
 ):
-    """Authenticate user and return access/refresh tokens."""
     user = UserService.authenticate_user(db, request.email, request.password)
-
     access_token = create_access_token({"user_id": user.id})
     refresh_token = create_refresh_token({"user_id": user.id})
-
     logger.info(f"User logged in: {user.email}")
-
     return TokenResponse(
         access_token=access_token,
         refresh_token=refresh_token,
-        expires_in=60 * 60  # 1 hour
+        expires_in=60 * 60
     )
 
-# =========================================================
-# Get current user profile
-# =========================================================
 
 @router.get(
     "/me",
@@ -116,15 +89,11 @@ def get_current_user(
     user_id: int = Depends(get_current_user_id),
     db: Session = Depends(get_db)
 ):
-    """Get current user profile."""
     user = UserService.get_user_by_id(db, user_id)
     if not user:
         raise AuthenticationException("User not found")
     return user
 
-# =========================================================
-# Update current user
-# =========================================================
 
 @router.put(
     "/me",
@@ -136,7 +105,6 @@ def update_current_user(
     user_id: int = Depends(get_current_user_id),
     db: Session = Depends(get_db)
 ):
-    """Update current user profile."""
     update_data = {}
     if request.first_name is not None:
         update_data["first_name"] = request.first_name
@@ -147,9 +115,6 @@ def update_current_user(
     logger.info(f"User profile updated: {user.id}")
     return user
 
-# =========================================================
-# Change password
-# =========================================================
 
 @router.post(
     "/change-password",
@@ -161,7 +126,6 @@ def change_password(
     user_id: int = Depends(get_current_user_id),
     db: Session = Depends(get_db)
 ):
-    """Change user password."""
     UserService.change_password(
         db=db,
         user_id=user_id,
