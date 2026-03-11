@@ -3,7 +3,8 @@ Transcription status, retrieval, and export routes.
 Handles transcription monitoring, caption access, and format conversion.
 """
 
-from fastapi import APIRouter, Depends, Header, status
+from fastapi import APIRouter, Depends, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from io import BytesIO
@@ -26,6 +27,9 @@ from app.core.logging import logger
 from app.api.routes.auth import get_current_user_id
 
 router = APIRouter(prefix="/api/v1/transcriptions", tags=["Transcriptions"])
+
+# Swagger-ready security
+security = HTTPBearer()
 
 
 def verify_transcription_access(
@@ -56,7 +60,7 @@ def verify_transcription_access(
 )
 def get_transcription_status(
     transcription_id: int,
-    authorization: str = Header(None),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
     """
@@ -72,10 +76,7 @@ def get_transcription_status(
     Headers:
     - Authorization: Bearer <token>
     """
-    if not authorization:
-        raise AuthenticationException()
-    
-    user_id = get_current_user_id(authorization)
+    user_id = get_current_user_id(credentials)
     transcription, video = verify_transcription_access(user_id, transcription_id, db)
     
     logger.info(f"Status check for transcription: {transcription_id}, user: {user_id}")
@@ -102,7 +103,7 @@ def get_transcription_status(
 )
 def get_transcription(
     transcription_id: int,
-    authorization: str = Header(None),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
     """
@@ -119,10 +120,7 @@ def get_transcription(
     Headers:
     - Authorization: Bearer <token>
     """
-    if not authorization:
-        raise AuthenticationException()
-    
-    user_id = get_current_user_id(authorization)
+    user_id = get_current_user_id(credentials)
     transcription, video = verify_transcription_access(user_id, transcription_id, db)
     
     if transcription.status != TranscriptionStatus.COMPLETED:
@@ -154,7 +152,7 @@ def get_transcription(
 )
 def process_transcription(
     transcription_id: int,
-    authorization: str = Header(None),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
     """
@@ -169,10 +167,7 @@ def process_transcription(
     Headers:
     - Authorization: Bearer <token>
     """
-    if not authorization:
-        raise AuthenticationException()
-    
-    user_id = get_current_user_id(authorization)
+    user_id = get_current_user_id(credentials)
     transcription, video = verify_transcription_access(user_id, transcription_id, db)
     
     if transcription.status != TranscriptionStatus.PENDING:
@@ -241,7 +236,7 @@ def process_transcription(
 def export_transcription(
     transcription_id: int,
     request: TranscriptionExportRequest,
-    authorization: str = Header(None),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
     """
@@ -262,10 +257,7 @@ def export_transcription(
     Headers:
     - Authorization: Bearer <token>
     """
-    if not authorization:
-        raise AuthenticationException()
-    
-    user_id = get_current_user_id(authorization)
+    user_id = get_current_user_id(credentials)
     transcription, video = verify_transcription_access(user_id, transcription_id, db)
     
     if transcription.status != TranscriptionStatus.COMPLETED:

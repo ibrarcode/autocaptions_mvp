@@ -5171,3 +5171,10 @@ AttributeError: 'HTTPAuthorizationCredentials' object has no attribute 'startswi
 2026-03-10 17:19:50 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - No authorization token provided (status: 401, path: /api/v1/videos/upload)
 2026-03-10 17:21:50 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - No authorization token provided (status: 401, path: /api/v1/videos/upload)
 2026-03-10 17:42:48 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - No authorization token provided (status: 401, path: /api/v1/videos/upload)
+2026-03-11 11:20:24 - autocaptions - ERROR - Error uploading video: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'
+2026-03-11 11:20:24 - autocaptions - ERROR - API Exception: FILE_UPLOAD_ERROR - Video upload failed: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int' (status: 400, path: /api/v1/videos/upload)
+2026-03-11 11:20:29 - autocaptions - ERROR - Error uploading video: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'
+2026-03-11 11:20:29 - autocaptions - ERROR - API Exception: FILE_UPLOAD_ERROR - Video upload failed: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int' (status: 400, path: /api/v1/videos/upload)
+2026-03-11 11:32:21 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - Authentication failed (status: 401, path: /api/v1/transcriptions/3/status)
+2026-03-11 11:32:23 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - Authentication failed (status: 401, path: /api/v1/transcriptions/3/status)
+2026-03-11 11:32:27 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - Authentication failed (status: 401, path: /api/v1/transcriptions/3/status)

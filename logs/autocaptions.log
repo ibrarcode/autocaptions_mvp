@@ -5847,3 +5847,145 @@ AttributeError: 'HTTPAuthorizationCredentials' object has no attribute 'startswi
 2026-03-10 17:47:44 - autocaptions - INFO - Whisper model: base on cpu
 2026-03-10 17:47:45 - autocaptions - INFO - Database tables created successfully
 2026-03-10 17:47:45 - autocaptions - INFO - Database tables initialized
+2026-03-10 17:48:00 - autocaptions - DEBUG - GET /redoc
+2026-03-10 17:48:00 - autocaptions - DEBUG - Response: 200
+2026-03-10 17:48:00 - autocaptions - DEBUG - GET /openapi.json
+2026-03-10 17:48:01 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:09:34 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:09:43 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:09:51 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:09:51 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:09:51 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:09:51 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:09:51 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:09:51 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:15:33 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:15:37 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:15:42 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:15:42 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:15:42 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:15:42 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:15:42 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:15:42 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:15:42 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:15:46 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:15:52 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:15:52 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:15:52 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:15:52 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:15:52 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:15:52 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:15:52 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:15:56 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:16:00 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:16:00 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:16:00 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:16:00 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:16:00 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:16:00 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:18:17 - autocaptions - DEBUG - GET /docs
+2026-03-11 11:18:17 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:18:18 - autocaptions - DEBUG - GET /openapi.json
+2026-03-11 11:18:18 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:18:55 - autocaptions - DEBUG - POST /api/v1/auth/login
+2026-03-11 11:18:56 - autocaptions - INFO - User authenticated: user@example.com
+2026-03-11 11:18:56 - autocaptions - INFO - User logged in: user@example.com
+2026-03-11 11:18:56 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:18:59 - autocaptions - DEBUG - POST /api/v1/auth/login
+2026-03-11 11:18:59 - autocaptions - INFO - User authenticated: user@example.com
+2026-03-11 11:18:59 - autocaptions - INFO - User logged in: user@example.com
+2026-03-11 11:18:59 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:20:23 - autocaptions - DEBUG - POST /api/v1/videos/upload
+2026-03-11 11:20:24 - autocaptions - INFO - Upload directory ensured: uploads
+2026-03-11 11:20:24 - autocaptions - ERROR - Error uploading video: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'
+2026-03-11 11:20:24 - autocaptions - ERROR - API Exception: FILE_UPLOAD_ERROR - Video upload failed: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int' (status: 400, path: /api/v1/videos/upload)
+2026-03-11 11:20:24 - autocaptions - DEBUG - Response: 400
+2026-03-11 11:20:28 - autocaptions - DEBUG - POST /api/v1/videos/upload
+2026-03-11 11:20:29 - autocaptions - INFO - Upload directory ensured: uploads
+2026-03-11 11:20:29 - autocaptions - ERROR - Error uploading video: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'
+2026-03-11 11:20:29 - autocaptions - ERROR - API Exception: FILE_UPLOAD_ERROR - Video upload failed: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int' (status: 400, path: /api/v1/videos/upload)
+2026-03-11 11:20:29 - autocaptions - DEBUG - Response: 400
+2026-03-11 11:25:02 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:25:09 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:25:23 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:25:23 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:25:23 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:25:23 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:25:23 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:25:23 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:25:23 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:25:26 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:25:30 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:25:30 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:25:30 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:25:30 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:25:30 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:25:30 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:27:45 - autocaptions - DEBUG - POST /api/v1/videos/upload
+2026-03-11 11:27:45 - autocaptions - INFO - Upload directory ensured: uploads
+2026-03-11 11:27:46 - autocaptions - INFO - Video uploaded: user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__3a92277f.mp4 (user: 25, size: 31862276)
+2026-03-11 11:27:46 - autocaptions - INFO - Video created: user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__3a92277f.mp4 (user: 25)
+2026-03-11 11:27:48 - autocaptions - INFO - Video duration for uploads\user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__3a92277f.mp4: 605.215057s
+2026-03-11 11:27:48 - autocaptions - INFO - Transcription created: 1 (video: 1)
+2026-03-11 11:27:48 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:27:49 - autocaptions - DEBUG - GET /docs
+2026-03-11 11:27:49 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:27:49 - autocaptions - DEBUG - GET /openapi.json
+2026-03-11 11:27:49 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:29:33 - autocaptions - DEBUG - POST /api/v1/auth/login
+2026-03-11 11:29:34 - autocaptions - INFO - User authenticated: user@example.com
+2026-03-11 11:29:34 - autocaptions - INFO - User logged in: user@example.com
+2026-03-11 11:29:34 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:30:01 - autocaptions - DEBUG - POST /api/v1/auth/login
+2026-03-11 11:30:02 - autocaptions - INFO - User authenticated: user@example.com
+2026-03-11 11:30:02 - autocaptions - INFO - User logged in: user@example.com
+2026-03-11 11:30:02 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:31:03 - autocaptions - DEBUG - POST /api/v1/videos/upload
+2026-03-11 11:31:03 - autocaptions - INFO - Upload directory ensured: uploads
+2026-03-11 11:31:04 - autocaptions - INFO - Video uploaded: user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__30ef7344.mp4 (user: 25, size: 31862276)
+2026-03-11 11:31:04 - autocaptions - INFO - Video created: user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__30ef7344.mp4 (user: 25)
+2026-03-11 11:31:04 - autocaptions - INFO - Video duration for uploads\user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__30ef7344.mp4: 605.215057s
+2026-03-11 11:31:04 - autocaptions - INFO - Transcription created: 2 (video: 2)
+2026-03-11 11:31:04 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:31:12 - autocaptions - DEBUG - POST /api/v1/videos/upload
+2026-03-11 11:31:13 - autocaptions - INFO - Upload directory ensured: uploads
+2026-03-11 11:31:13 - autocaptions - INFO - Video uploaded: user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__7b54065a.mp4 (user: 25, size: 31862276)
+2026-03-11 11:31:13 - autocaptions - INFO - Video created: user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__7b54065a.mp4 (user: 25)
+2026-03-11 11:31:13 - autocaptions - INFO - Video duration for uploads\user_25_WATCH_THIS_EVERYDAY_AND_CHANGE_YOUR_LIFE_-_Denzel_Washington_Motivational_Speech_-_AlexKaltsMotivation__720p__h264__7b54065a.mp4: 605.215057s
+2026-03-11 11:31:13 - autocaptions - INFO - Transcription created: 3 (video: 3)
+2026-03-11 11:31:13 - autocaptions - DEBUG - Response: 200
+2026-03-11 11:32:20 - autocaptions - DEBUG - GET /api/v1/transcriptions/3/status
+2026-03-11 11:32:21 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - Authentication failed (status: 401, path: /api/v1/transcriptions/3/status)
+2026-03-11 11:32:21 - autocaptions - DEBUG - Response: 401
+2026-03-11 11:32:23 - autocaptions - DEBUG - GET /api/v1/transcriptions/3/status
+2026-03-11 11:32:23 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - Authentication failed (status: 401, path: /api/v1/transcriptions/3/status)
+2026-03-11 11:32:23 - autocaptions - DEBUG - Response: 401
+2026-03-11 11:32:27 - autocaptions - DEBUG - GET /api/v1/transcriptions/3/status
+2026-03-11 11:32:27 - autocaptions - ERROR - API Exception: AUTHENTICATION_ERROR - Authentication failed (status: 401, path: /api/v1/transcriptions/3/status)
+2026-03-11 11:32:27 - autocaptions - DEBUG - Response: 401
+2026-03-11 11:35:17 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:35:22 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:35:30 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:35:39 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:35:44 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:35:44 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:35:44 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:35:44 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:35:44 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:35:44 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:35:44 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:35:47 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:35:51 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:35:51 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:35:51 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:35:51 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:35:51 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:35:51 - autocaptions - INFO - Database tables initialized
+2026-03-11 11:35:51 - autocaptions - INFO - Shutting down AutoCaptions MVP
+2026-03-11 11:35:55 - autocaptions - INFO - Using SQLite database: sqlite:///./autocaptions.db
+2026-03-11 11:36:00 - autocaptions - INFO - Starting AutoCaptions MVP v1.0.0
+2026-03-11 11:36:00 - autocaptions - INFO - Debug mode: True
+2026-03-11 11:36:00 - autocaptions - INFO - Database: sqlite:///./autocaptions.db
+2026-03-11 11:36:00 - autocaptions - INFO - Whisper model: base on cpu
+2026-03-11 11:36:00 - autocaptions - INFO - Database tables created successfully
+2026-03-11 11:36:00 - autocaptions - INFO - Database tables initialized

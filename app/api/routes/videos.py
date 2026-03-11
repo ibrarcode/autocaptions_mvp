@@ -34,13 +34,14 @@ def verify_video_access(user_id: int, video_id: int, db: Session):
 @router.post("/upload")
 async def upload_video(
     file: UploadFile = File(...),
-    user_id: int = Depends(get_current_user_id),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
     """
     Upload a video file for transcription.
     Headers: Authorization: Bearer <token>
     """
+    user_id = get_current_user_id(credentials)
     ensure_upload_directory_exists()
 
     try:
@@ -50,7 +51,7 @@ async def upload_video(
         if not is_valid:
             raise FileUploadException(error_msg)
 
-        unique_filename = generate_unique_filename(user_id, file.filename)
+        unique_filename = generate_unique_filename(file.filename, user_id)
         file_path = get_file_path(unique_filename)
 
         with open(file_path, "wb") as f:
