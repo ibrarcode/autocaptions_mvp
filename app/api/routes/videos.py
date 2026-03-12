@@ -6,7 +6,8 @@ Handles video upload, retrieval, listing, and deletion.
 from fastapi import APIRouter, UploadFile, File, Depends, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
-
+from fastapi import BackgroundTasks
+from app.services.whisper_service import process_transcription
 from app.db.database import get_db
 from app.schemas.schemas import VideoUploadResponse, VideoMetadataResponse, VideoListResponse, ErrorResponse
 from app.services.db_service import VideoService, TranscriptionService
@@ -33,62 +34,48 @@ def verify_video_access(user_id: int, video_id: int, db: Session):
 # =========================================================
 @router.post("/upload")
 async def upload_video(
+    background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
-    """
-    Upload a video file for transcription.
-    Headers: Authorization: Bearer <token>
-    """
+
     user_id = get_current_user_id(credentials)
     ensure_upload_directory_exists()
 
-    try:
-        content = await file.read()
-        file_size = len(content)
-        is_valid, error_msg = validate_video_file(file.filename, file_size)
-        if not is_valid:
-            raise FileUploadException(error_msg)
+    content = await file.read()
+    file_size = len(content)
 
-        unique_filename = generate_unique_filename(file.filename, user_id)
-        file_path = get_file_path(unique_filename)
+    unique_filename = generate_unique_filename(file.filename, user_id)
+    file_path = get_file_path(unique_filename)
 
-        with open(file_path, "wb") as f:
-            f.write(content)
+    with open(file_path, "wb") as f:
+        f.write(content)
 
-        logger.info(f"Video uploaded: {unique_filename} (user: {user_id}, size: {file_size})")
+    video = VideoService.create_video(
+        db=db,
+        user_id=user_id,
+        filename=unique_filename,
+        original_filename=file.filename,
+        file_path=str(file_path),
+        file_size=file_size,
+    )
 
-        video = VideoService.create_video(
-            db=db,
-            user_id=user_id,
-            filename=unique_filename,
-            original_filename=file.filename,
-            file_path=str(file_path),
-            file_size=file_size,
-        )
+    transcription = TranscriptionService.create_transcription(db, video.id)
 
-        duration = get_video_duration(str(file_path))
-        if duration:
-            VideoService.update_video_duration(db, video.id, duration)
-            video.duration = duration
+    background_tasks.add_task(
+        process_transcription,
+        transcription.id,
+        str(file_path)
+    )
 
-        transcription = TranscriptionService.create_transcription(db, video.id)
-
-        return VideoUploadResponse(
-            video_id=video.id,
-            transcription_id=transcription.id,
-            filename=unique_filename,
-            original_filename=file.filename,
-            file_size=file_size,
-        )
-
-    except FileUploadException:
-        raise
-    except Exception as e:
-        logger.error(f"Error uploading video: {e}")
-        raise FileUploadException(f"Video upload failed: {e}")
-
+    return VideoUploadResponse(
+        video_id=video.id,
+        transcription_id=transcription.id,
+        filename=unique_filename,
+        original_filename=file.filename,
+        file_size=file_size,
+    )
 
 # =========================================================
 # Get Video Metadata
